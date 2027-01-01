@@ -1,6 +1,6 @@
 # 05. Data Pipeline: Batch Construction & Offsets
 
-This document explains the custom sliding window data loader (`DataLoaderLite`) in [data.py](file:///Users/ahadk9/Projects/Andrej/data.py) and data splits in [train.py](file:///Users/ahadk9/Projects/Andrej/train.py).
+This document explains the custom sliding window data loader (`DataLoaderLite`) in [data.py](../data.py) and data splits in [train.py](../train.py).
 
 ---
 
@@ -22,7 +22,7 @@ gantt
     Token 1 to 256 :done, 1, 257
 ```
 
-In [data.py:L44-L54](file:///Users/ahadk9/Projects/Andrej/data.py#L44-L54):
+In [data.py:L44-L54](../data.py#L44-L54):
 ```python
 buf = self.tokens[self.current_position : self.current_position + B * T + 1]
 x = buf[:-1].view(B, T)
@@ -40,7 +40,7 @@ y = buf[1:].view(B, T)
 
 Since our dataset is finite, the loader will eventually reach the end of the token list. We must handle this boundary safely and wrap back to the beginning of the text:
 
-In [data.py:L57-L58](file:///Users/ahadk9/Projects/Andrej/data.py#L57-L58):
+In [data.py:L57-L58](../data.py#L57-L58):
 ```python
 if self.current_position + B * T + 1 > len(self.tokens):
     self.current_position = 0
@@ -51,7 +51,7 @@ if self.current_position + B * T + 1 > len(self.tokens):
 
 ## 3. Dataset Splits
 
-In [train.py:L197-L210](file:///Users/ahadk9/Projects/Andrej/train.py#L197-L210), we split our raw corpus (`input.txt`) into a 90% train set and a 10% validation set:
+In [train.py:L197-L210](../train.py#L197-L210), we split our raw corpus (`input.txt`) into a 90% train set and a 10% validation set:
 
 ```python
 with open("input.txt", "r", encoding="utf-8") as f:

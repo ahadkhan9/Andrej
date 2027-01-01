@@ -1,6 +1,6 @@
 # 06. Training Loop: Mechanics & Schedule
 
-This document breaks down the forward and backward passes, optimizer math, and schedules defined in [train.py](file:///Users/ahadk9/Projects/Andrej/train.py).
+This document breaks down the forward and backward passes, optimizer math, and schedules defined in [train.py](../train.py).
 
 ---
 
@@ -40,7 +40,7 @@ $$\nabla \mathcal{L}(D) = \frac{1}{N} \sum_{i=1}^N \nabla \mathcal{L}(d_i)$$
 
 To match this mathematically, we divide each micro-batch loss by $N$ (`grad_accum_steps`) before calling `.backward()`:
 
-In [train.py:L278-L292](file:///Users/ahadk9/Projects/Andrej/train.py#L278-L292):
+In [train.py:L278-L292](../train.py#L278-L292):
 ```python
 loss_accum = 0.0
 for micro_step in range(grad_accum_steps):
@@ -66,7 +66,7 @@ Applying weight decay to *every* parameter can hurt performance. Specifically:
 - **Weights in Linear/Embedding layers** (2D tensors) represent structural transformations and *should* be decayed to prevent overfitting.
 - **Biases and LayerNorm scales/biases** (1D tensors) represent shift and scale baselines and should *not* be decayed.
 
-In [train.py:L87-L122](file:///Users/ahadk9/Projects/Andrej/train.py#L87-L122):
+In [train.py:L87-L122](../train.py#L87-L122):
 ```python
 decay_params = [p for n, p in param_dict.items() if p.dim() >= 2]
 nodecay_params = [p for n, p in param_dict.items() if p.dim() < 2]
@@ -96,4 +96,4 @@ xychart-beta
 2. **Cosine Decay Phase (Steps $10 \dots 60$)**: Smoothly decay the learning rate to find local minima.
 3. **Floor**: Hold learning rate constant at `min_lr` ($6 \times 10^{-5}$) once decay is complete.
 
-This is calculated step-by-step using `get_lr` [train.py:L125-L139](file:///Users/ahadk9/Projects/Andrej/train.py#L125-L139).
+This is calculated step-by-step using `get_lr` [train.py:L125-L139](../train.py#L125-L139).

@@ -25,12 +25,12 @@ flowchart TD
 
 ### Explanation of Stage Flow:
 1. **Raw Text String**: An input sequence of text (e.g. Shakespeare).
-2. **Tokenization**: Handled in [data.py](file:///Users/ahadk9/Projects/Andrej/data.py) using the tiktoken GPT-2 encoder, converting characters to integer token IDs of shape $(B, T)$ where $B$ is batch size and $T$ is sequence context length.
-3. **Embeddings**: In [model.py](file:///Users/ahadk9/Projects/Andrej/model.py#L185-L186), we use two embedding matrices:
+2. **Tokenization**: Handled in [data.py](../data.py) using the tiktoken GPT-2 encoder, converting characters to integer token IDs of shape $(B, T)$ where $B$ is batch size and $T$ is sequence context length.
+3. **Embeddings**: In [model.py](../model.py#L185-L186), we use two embedding matrices:
    - Token Embedding `wte`: Maps $(B, T)$ to $(B, T, C)$ via lookup in a matrix of size $V \times C$ (where $C = \text{n\_embd}$).
    - Position Embedding `wpe`: Maps absolute token index $0 \dots T-1$ to a spatial embedding vector of shape $(T, C)$.
 4. **Summation**: Token and positional embeddings are summed element-wise to form the initial hidden state $X_0$ of shape $(B, T, C)$.
-5. **Transformer Blocks**: The hidden state flows sequentially through 6 transformer blocks [model.py:L187](file:///Users/ahadk9/Projects/Andrej/model.py#L187). Each block applies Layer Normalization, Causal Self-Attention, and Multi-Layer Perceptron sub-layers with residual connections, keeping the shape $(B, T, C)$ constant.
+5. **Transformer Blocks**: The hidden state flows sequentially through 6 transformer blocks [model.py:L187](../model.py#L187). Each block applies Layer Normalization, Causal Self-Attention, and Multi-Layer Perceptron sub-layers with residual connections, keeping the shape $(B, T, C)$ constant.
 6. **Final Norm**: The output of the final block is passed through a LayerNorm layer `ln_f` to normalize values along the embedding dimension.
 7. **LM Head**: Normalized states are projected back to vocabulary space via `lm_head` (shape $C \times V$), yielding the logits of shape $(B, T, V)$ representing raw scores for each vocabulary token.
 8. **Loss**: Cross Entropy loss computes the negative log probability of the true target tokens.

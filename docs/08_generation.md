@@ -1,6 +1,6 @@
 # 08. Generation: Autoregressive Decoding
 
-This document details the autoregressive generation loop, sampling parameters, and logic implemented in [model.py:L327-L370](file:///Users/ahadk9/Projects/Andrej/model.py#L327-L370).
+This document details the autoregressive generation loop, sampling parameters, and logic implemented in [model.py:L327-L370](../model.py#L327-L370).
 
 ---
 

@@ -27,7 +27,7 @@ The vocabulary size for GPT-2 is **50,257**:
 - **256** base byte tokens.
 - **1** special token: `<|endoftext|>` (index `50256`), which marks boundaries between documents.
 
-In our dataset loading pipeline [data.py:L26-L29](file:///Users/ahadk9/Projects/Andrej/data.py#L26-L29):
+In our dataset loading pipeline [data.py:L26-L29](../data.py#L26-L29):
 ```python
 # Tokenize using gpt2 BPE tokenizer
 enc = tiktoken.get_encoding("gpt2")
@@ -35,7 +35,7 @@ tokens = enc.encode(text)
 self.tokens = torch.tensor(tokens, dtype=torch.long)
 ```
 
-And in validation text generation [train.py:L245-L251](file:///Users/ahadk9/Projects/Andrej/train.py#L245-L251):
+And in validation text generation [train.py:L245-L251](../train.py#L245-L251):
 ```python
 enc = tiktoken.get_encoding("gpt2")
 start_tokens = enc.encode("Alan Turing determined that")

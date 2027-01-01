@@ -110,19 +110,19 @@
                     <li><strong>Why it exists:</strong> Defines the network architecture layers, parameter blocks, initialization scales, and weight-tying properties.</li>
                     <li><strong>What to focus on:</strong>
                         <ul>
-                            <li>The unified projection and reshape split math in <a href="file:///Users/ahadk9/Projects/Andrej/model.py#L70">CausalSelfAttention</a>.</li>
-                            <li>The residual additions and LayerNorm ordering in <a href="file:///Users/ahadk9/Projects/Andrej/model.py#L144">Block.forward()</a>.</li>
-                            <li>Weight initialization scale adjustments in <a href="file:///Users/ahadk9/Projects/Andrej/model.py#L199">GPT._init_weights()</a>.</li>
+                            <li>The unified projection and reshape split math in <a href="../model.py#L70">CausalSelfAttention</a>.</li>
+                            <li>The residual additions and LayerNorm ordering in <a href="../model.py#L144">Block.forward()</a>.</li>
+                            <li>Weight initialization scale adjustments in <a href="../model.py#L199">GPT._init_weights()</a>.</li>
                         </ul>
                     </li>
-                    <li><strong>What to ignore initially:</strong> The Hugging Face weight loading helper function <a href="file:///Users/ahadk9/Projects/Andrej/model.py#L257">from_pretrained()</a>. It is full of naming translations and Conv1D transpositions that are secondary to understanding core tensor flows.</li>
+                    <li><strong>What to ignore initially:</strong> The Hugging Face weight loading helper function <a href="../model.py#L257">from_pretrained()</a>. It is full of naming translations and Conv1D transpositions that are secondary to understanding core tensor flows.</li>
                     <li><strong>Interview Concepts Taught:</strong> Self-attention equation, Pre-LN vs Post-LN stability, and Weight Tying parameter reductions.</li>
                 </ul>
 
                 <h2>2. generate.py</h2>
                 <ul>
                     <li><strong>Why it exists:</strong> Runs a logit parity check to verify that our custom architecture yields identical math to official OpenAI GPT-2 weights. Also provides a text generation shell.</li>
-                    <li><strong>What to focus on:</strong> The logit validation loop <a href="file:///Users/ahadk9/Projects/Andrej/generate.py#L16">run_logit_parity_test()</a>. It is a perfect demonstration of loading models, setting evaluation configurations, and checking absolute delta thresholds between floating-point matrices.</li>
+                    <li><strong>What to focus on:</strong> The logit validation loop <a href="../generate.py#L16">run_logit_parity_test()</a>. It is a perfect demonstration of loading models, setting evaluation configurations, and checking absolute delta thresholds between floating-point matrices.</li>
                     <li><strong>What to ignore initially:</strong> Command-line parser setups in the <code>main()</code> block.</li>
                     <li><strong>Interview Concepts Taught:</strong> Autoregressive text sampling, Temperature scaling mechanics, and Top-K distribution cropping.</li>
                 </ul>
@@ -132,8 +132,8 @@
                     <li><strong>Why it exists:</strong> Implements the production-grade optimization loop to train our local model, handling precision, learning rate warmup, and scaling.</li>
                     <li><strong>What to focus on:</strong>
                         <ul>
-                            <li>Optimizer decay group splitting in <a href="file:///Users/ahadk9/Projects/Andrej/train.py#L87">configure_optimizers()</a>.</li>
-                            <li>Gradient accumulation loops in the training step block in <a href="file:///Users/ahadk9/Projects/Andrej/train.py#L278">main()</a>.</li>
+                            <li>Optimizer decay group splitting in <a href="../train.py#L87">configure_optimizers()</a>.</li>
+                            <li>Gradient accumulation loops in the training step block in <a href="../train.py#L278">main()</a>.</li>
                             <li>Mixed precision autocasting and gradient norm clipping constraints.</li>
                         </ul>
                     </li>
@@ -144,7 +144,7 @@
                 <h2>4. data.py</h2>
                 <ul>
                     <li><strong>Why it exists:</strong> Tokenizes the input dataset using tiktoken and handles slicing input matrices $x$ and shifted targets $y$.</li>
-                    <li><strong>What to focus on:</strong> The index slicing and target shifts in <a href="file:///Users/ahadk9/Projects/Andrej/data.py#L37">DataLoaderLite.next_batch()</a>. Observe how target offsets are generated.</li>
+                    <li><strong>What to focus on:</strong> The index slicing and target shifts in <a href="../data.py#L37">DataLoaderLite.next_batch()</a>. Observe how target offsets are generated.</li>
                     <li><strong>What to ignore initially:</strong> File reading encoding details and epoch count printouts.</li>
                     <li><strong>Interview Concepts Taught:</strong> Causal target shifts and batch memory layout.</li>
                 </ul>
@@ -152,7 +152,7 @@
                 <h2>5. hellaswag.py</h2>
                 <ul>
                     <li><strong>Why it exists:</strong> Downloads a validation subset of HellaSwag and evaluates model completions to measure accuracy.</li>
-                    <li><strong>What to focus on:</strong> The log-likelihood average calculation block in <a href="file:///Users/ahadk9/Projects/Andrej/hellaswag.py#L108">evaluate_hellaswag()</a>. Notice how we slice outputs to align only with the suffix completion token logits.</li>
+                    <li><strong>What to focus on:</strong> The log-likelihood average calculation block in <a href="../hellaswag.py#L108">evaluate_hellaswag()</a>. Notice how we slice outputs to align only with the suffix completion token logits.</li>
                     <li><strong>What to ignore initially:</strong> Dataset download helper functions and curl requests.</li>
                     <li><strong>Interview Concepts Taught:</strong> Commonsense reasoning benchmarks and Log-Likelihood completion evaluations.</li>
                 </ul>

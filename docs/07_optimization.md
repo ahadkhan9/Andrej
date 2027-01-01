@@ -1,6 +1,6 @@
 # 07. Optimization: Apple Silicon & Compilers
 
-This document details the hardware acceleration, compiler optimization, and mixed-precision settings used in [benchmark.py](file:///Users/ahadk9/Projects/Andrej/benchmark.py) and [train.py](file:///Users/ahadk9/Projects/Andrej/train.py).
+This document details the hardware acceleration, compiler optimization, and mixed-precision settings used in [benchmark.py](../benchmark.py) and [train.py](../train.py).
 
 ---
 

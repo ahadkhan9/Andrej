@@ -1,6 +1,6 @@
 # 03. Transformer Block: Internals & Normalization
 
-This document details the architecture, normalization, and optimization choices within a single Transformer Block in [model.py:L144-L170](file:///Users/ahadk9/Projects/Andrej/model.py#L144-L170).
+This document details the architecture, normalization, and optimization choices within a single Transformer Block in [model.py:L144-L170](../model.py#L144-L170).
 
 ---
 
@@ -33,7 +33,7 @@ def forward(self, x: torch.Tensor) -> torch.Tensor:
 
 The Causal Self-Attention block mixes information across *tokens* in the sequence. The Multi-Layer Perceptron (MLP) block operates on each token *individually* to extract features.
 
-In [model.py:L41-L68](file:///Users/ahadk9/Projects/Andrej/model.py#L41-L68), the MLP is defined as:
+In [model.py:L41-L68](../model.py#L41-L68), the MLP is defined as:
 ```python
 self.c_fc = nn.Linear(config.n_embd, 4 * config.n_embd, bias=config.bias)
 self.gelu = nn.GELU(approximate="tanh")
@@ -72,7 +72,7 @@ In `model.py`, we flag the projection layers:
 ```python
 self.c_proj.NANOGPT_SCALE_INIT = True
 ```
-And apply the scaling during weight initialization [model.py:L208-L210](file:///Users/ahadk9/Projects/Andrej/model.py#L208-L210):
+And apply the scaling during weight initialization [model.py:L208-L210](../model.py#L208-L210):
 ```python
 if hasattr(module, 'NANOGPT_SCALE_INIT'):
     std *= (2 * self.config.n_layer) ** -0.5

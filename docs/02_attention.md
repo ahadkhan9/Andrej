@@ -1,6 +1,6 @@
 # 02. Attention: Causal Multi-Head Self-Attention
 
-This document derives the mathematics, complexity, and performance details of the Causal Self-Attention mechanism in [model.py](file:///Users/ahadk9/Projects/Andrej/model.py#L70-L142).
+This document derives the mathematics, complexity, and performance details of the Causal Self-Attention mechanism in [model.py](../model.py#L70-L142).
 
 ---
 

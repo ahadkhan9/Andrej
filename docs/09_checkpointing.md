@@ -8,7 +8,7 @@ This document details the serialization, parameter mapping, and initialization r
 
 A model checkpoint must contain more than just the model weights. To resume training seamlessly, we must also save the optimizer state (such as momentum vectors) and the configuration details.
 
-In [train.py:L254-L264](file:///Users/ahadk9/Projects/Andrej/train.py#L254-L264), we construct the checkpoint dictionary:
+In [train.py:L254-L264](../train.py#L254-L264), we construct the checkpoint dictionary:
 ```python
 checkpoint = {
     "model": model.state_dict(),
@@ -32,7 +32,7 @@ torch.save(checkpoint, checkpoint_path)
 
 When loading a checkpoint, we must reconstruct the model architecture before applying the saved weights:
 
-In [hellaswag.py:L168-L176](file:///Users/ahadk9/Projects/Andrej/hellaswag.py#L168-L176):
+In [hellaswag.py:L168-L176](../hellaswag.py#L168-L176):
 ```python
 checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
 config = checkpoint["config"]

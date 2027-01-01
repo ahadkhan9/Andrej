@@ -1,6 +1,6 @@
 # 10. Evaluation: Validation & Downstream Benchmarks
 
-This document details the evaluation loops and downstream benchmarking logic implemented in [train.py](file:///Users/ahadk9/Projects/Andrej/train.py) and [hellaswag.py](file:///Users/ahadk9/Projects/Andrej/hellaswag.py).
+This document details the evaluation loops and downstream benchmarking logic implemented in [train.py](../train.py) and [hellaswag.py](../hellaswag.py).
 
 ---
 
@@ -40,7 +40,7 @@ $$\text{Full sequence} = [\underbrace{x_0, x_1, \dots, x_{C-1}}_{\text{Context (
 
 We only want to evaluate how well the model predicts the **completion** tokens. We must ignore the prediction errors (losses) on the context tokens, because those tokens were already provided to the model as input.
 
-In [hellaswag.py:L121-L136](file:///Users/ahadk9/Projects/Andrej/hellaswag.py#L121-L136):
+In [hellaswag.py:L121-L136](../hellaswag.py#L121-L136):
 ```python
 num_ctx = len(ctx_tokens)
 

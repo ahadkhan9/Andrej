@@ -6,7 +6,7 @@ This document traces the evolution of core architecture components from GPT-2 (1
 
 ## 1. Positional Representation: Absolute vs. Relative (RoPE)
 
-- **GPT-2 Approach**: Uses a learnable **Absolute Positional Embedding** matrix `wpe` of shape $(T, C)$ [model.py:L186](file:///Users/ahadk9/Projects/Andrej/model.py#L186). The positional embedding vector is simply added to the token embedding.
+- **GPT-2 Approach**: Uses a learnable **Absolute Positional Embedding** matrix `wpe` of shape $(T, C)$ [model.py:L186](../model.py#L186). The positional embedding vector is simply added to the token embedding.
 - **Modern Approach**: Modern LLMs use **Rotary Position Embeddings (RoPE)**. RoPE applies a rotation to the Query and Key vectors in the complex plane, injecting relative position information directly into the dot product computation.
 - **Is it still relevant?**: No. Absolute positional embeddings are rarely used in new models.
 - **Why it changed**: Absolute embeddings do not generalize well beyond the context length used during training. RoPE represents relative distances, allowing models to scale their context length during inference (e.g., from 8k to 128k+ tokens) using techniques like RoPE scaling/interpolation.
@@ -15,7 +15,7 @@ This document traces the evolution of core architecture components from GPT-2 (1
 
 ## 2. Normalization: LayerNorm vs. RMSNorm
 
-- **GPT-2 Approach**: Uses standard **LayerNorm** (`ln_1`, `ln_2`, `ln_f`) [model.py:L152](file:///Users/ahadk9/Projects/Andrej/model.py#L152). LayerNorm calculates both the mean and variance of the hidden states, subtracts the mean, divides by the standard deviation, and applies learnable scale ($\gamma$) and shift ($\beta$) parameters.
+- **GPT-2 Approach**: Uses standard **LayerNorm** (`ln_1`, `ln_2`, `ln_f`) [model.py:L152](../model.py#L152). LayerNorm calculates both the mean and variance of the hidden states, subtracts the mean, divides by the standard deviation, and applies learnable scale ($\gamma$) and shift ($\beta$) parameters.
 - **Modern Approach**: Modern LLMs use **RMSNorm (Root Mean Square Normalization)**. RMSNorm simplifies LayerNorm by assuming the mean of the activations is 0. It scales activations using only the root mean square value:
   $$\text{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d} \sum_{i=1}^d x_i^2 + \epsilon}} \odot \gamma$$
 - **Is it still relevant?**: Yes, but RMSNorm has replaced LayerNorm in most modern architectures (Llama, Gemma, Mistral, DeepSeek).
@@ -25,7 +25,7 @@ This document traces the evolution of core architecture components from GPT-2 (1
 
 ## 3. Attention: Standard Multi-Head vs. GQA/MQA
 
-- **GPT-2 Approach**: Uses **Multi-Head Attention (MHA)** where every attention head has its own unique Query, Key, and Value projection vectors [model.py:L110-L116](file:///Users/ahadk9/Projects/Andrej/model.py#L110-L116).
+- **GPT-2 Approach**: Uses **Multi-Head Attention (MHA)** where every attention head has its own unique Query, Key, and Value projection vectors [model.py:L110-L116](../model.py#L110-L116).
 - **Modern Approach**: Modern LLMs use **Grouped Query Attention (GQA)** or **Multi-Query Attention (MQA)**.
   - **MQA**: All Query heads share a single Key and Value head.
   - **GQA**: Query heads are divided into groups, and each group shares a single Key and Value head (e.g. 8 Query heads per 1 KV head).
@@ -48,7 +48,7 @@ flowchart TD
 
 ## 4. MLP Block: Standard FFN vs. SwiGLU
 
-- **GPT-2 Approach**: Uses a standard FFN with a GELU activation: Linear ($C \to 4C$) $\to$ GELU $\to$ Linear ($4C \to C$) [model.py:L41-L68](file:///Users/ahadk9/Projects/Andrej/model.py#L41-L68).
+- **GPT-2 Approach**: Uses a standard FFN with a GELU activation: Linear ($C \to 4C$) $\to$ GELU $\to$ Linear ($4C \to C$) [model.py:L41-L68](../model.py#L41-L68).
 - **Modern Approach**: Modern LLMs use **SwiGLU (Swish Gated Linear Unit)** feed-forward networks:
   $$\text{SwiGLU}(x) = \left( \text{Swish}(x W_{gate}) \otimes x W_{up} \right) W_{down}$$
 - **Is it still relevant?**: FFN is still relevant, but SwiGLU has become the preferred choice for state-of-the-art models (Llama-3, Gemma-2, Qwen-2.5, DeepSeek).
